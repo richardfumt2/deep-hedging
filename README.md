@@ -1,7 +1,5 @@
 # Deep Hedging
 
-**Dianhong Fu (df2919)** · ELEN E6885 Reinforcement Learning · Columbia University
-
 Code for **Risk-Aware Reinforcement Learning for Dynamic Put Option Hedging under Stochastic Market Regimes**.
 
 This project studies whether a neural policy can reduce the terminal P&L variance of a long put and its stock hedge after transaction costs. All data are simulated; no market-data service, API key, or historical dataset is needed.
