@@ -1,0 +1,16 @@
+residual_mixed_seed0: best step=300, validation variance=34275.875, elapsed=8.8s
+residual_mixed_seed1: best step=360, validation variance=34270.059, elapsed=10.0s
+residual_mixed_seed2: best step=320, validation variance=34268.441, elapsed=9.0s
+direct_mixed_seed0: best step=400, validation variance=43073.992, elapsed=8.8s
+direct_mixed_seed1: best step=400, validation variance=43261.047, elapsed=8.1s
+direct_mixed_seed2: best step=400, validation variance=44053.141, elapsed=8.8s
+frozen_vol_mixed_seed0: best step=400, validation variance=35361.957, elapsed=9.2s
+frozen_vol_mixed_seed1: best step=340, validation variance=35383.383, elapsed=8.7s
+frozen_vol_mixed_seed2: best step=300, validation variance=35333.094, elapsed=8.3s
+residual_gbm_seed0: best step=0, validation variance=34537.539, elapsed=8.7s
+residual_gbm_seed1: best step=0, validation variance=34537.539, elapsed=8.7s
+residual_gbm_seed2: best step=0, validation variance=34537.539, elapsed=8.6s
+Evaluated gbm on 10000 shared test paths
+Evaluated high_vol on 10000 shared test paths
+Evaluated jump on 10000 shared test paths
+Evaluated ood_jump on 10000 shared test paths

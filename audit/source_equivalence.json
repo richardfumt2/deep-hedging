@@ -1,0 +1,106 @@
+{
+  "reference": "Dianhong_Fu_df2919_Put_Hedging_Project_v1_3.zip",
+  "method": "SHA-256 of ast.dump after removing documentation strings; comments and whitespace do not affect this digest.",
+  "python_files": {
+    "hedger/__init__.py": {
+      "reference_executable_sha256": "7e8d04ca059a313b31a11b92b2726390f2214d801e15f1f64a0e3f221e79d7aa",
+      "current_executable_sha256": "7e8d04ca059a313b31a11b92b2726390f2214d801e15f1f64a0e3f221e79d7aa",
+      "same_executable_ast": true
+    },
+    "hedger/cli.py": {
+      "reference_executable_sha256": "239167223e18090d9ae729229673b1f41ab594b82a856bf8c5173ad04f719e1c",
+      "current_executable_sha256": "239167223e18090d9ae729229673b1f41ab594b82a856bf8c5173ad04f719e1c",
+      "same_executable_ast": true
+    },
+    "hedger/config.py": {
+      "reference_executable_sha256": "83a85154834e7b8094ff60d4b765f19b7f26cff628cc5a5facace19f22c79729",
+      "current_executable_sha256": "83a85154834e7b8094ff60d4b765f19b7f26cff628cc5a5facace19f22c79729",
+      "same_executable_ast": true
+    },
+    "hedger/environment.py": {
+      "reference_executable_sha256": "157bcd8b74e2c87131bff1c90988a31f6bd27f6b6a6b5e795e4fa15fe099a0a1",
+      "current_executable_sha256": "157bcd8b74e2c87131bff1c90988a31f6bd27f6b6a6b5e795e4fa15fe099a0a1",
+      "same_executable_ast": true
+    },
+    "hedger/evaluation.py": {
+      "reference_executable_sha256": "7e0d253ae0093b9bc19c0a2000204919dc168614694f75632d3a677863f75410",
+      "current_executable_sha256": "7e0d253ae0093b9bc19c0a2000204919dc168614694f75632d3a677863f75410",
+      "same_executable_ast": true
+    },
+    "hedger/market.py": {
+      "reference_executable_sha256": "0acc902ed8a3b3d553ccdfeb7080be3349c9f51481f4d563f87279259e18d7d6",
+      "current_executable_sha256": "0acc902ed8a3b3d553ccdfeb7080be3349c9f51481f4d563f87279259e18d7d6",
+      "same_executable_ast": true
+    },
+    "hedger/policy.py": {
+      "reference_executable_sha256": "7f5c60217251c7a67785ce0a6d6a9b1eceb93170e127e1a407e391dc6f6ba5a5",
+      "current_executable_sha256": "7f5c60217251c7a67785ce0a6d6a9b1eceb93170e127e1a407e391dc6f6ba5a5",
+      "same_executable_ast": true
+    },
+    "hedger/pricing.py": {
+      "reference_executable_sha256": "1c9b42a95b3bbcc75308524fe77ad4f175a4f6eccede301686752cb50d585b3e",
+      "current_executable_sha256": "1c9b42a95b3bbcc75308524fe77ad4f175a4f6eccede301686752cb50d585b3e",
+      "same_executable_ast": true
+    },
+    "hedger/training.py": {
+      "reference_executable_sha256": "ac1555db51dd8e48045be4a352dcf48ffcde546c616f449db6ea2263e9980453",
+      "current_executable_sha256": "ac1555db51dd8e48045be4a352dcf48ffcde546c616f449db6ea2263e9980453",
+      "same_executable_ast": true
+    },
+    "scripts/build_report.py": {
+      "reference_executable_sha256": "7cd3b28bf37e74a1b5d07b3b78675f66c7ad48bdec4f189a261d32f86a65251e",
+      "current_executable_sha256": "7cd3b28bf37e74a1b5d07b3b78675f66c7ad48bdec4f189a261d32f86a65251e",
+      "same_executable_ast": true
+    },
+    "scripts/make_figures.py": {
+      "reference_executable_sha256": "2a41ffad73db8efaf6814df2e61e7da295c44badf9999d0894df71b82476f76a",
+      "current_executable_sha256": "2a41ffad73db8efaf6814df2e61e7da295c44badf9999d0894df71b82476f76a",
+      "same_executable_ast": true
+    },
+    "scripts/numerical_comparison.py": {
+      "reference_executable_sha256": "715e8800b0a190e8093fc055546e77713f979b59d114b6dafff08621fa352aa0",
+      "current_executable_sha256": "715e8800b0a190e8093fc055546e77713f979b59d114b6dafff08621fa352aa0",
+      "same_executable_ast": true
+    },
+    "scripts/reproduce.py": {
+      "reference_executable_sha256": "233e0735b5bae1caf8295bb668248f7faea33ebbac13e40b955633cac65f0893",
+      "current_executable_sha256": "233e0735b5bae1caf8295bb668248f7faea33ebbac13e40b955633cac65f0893",
+      "same_executable_ast": true
+    },
+    "scripts/run_experiments.py": {
+      "reference_executable_sha256": "baf7d0ac29fb5830e1b75c911a2095e2871cc93141c56395329fccb69fd14f0d",
+      "current_executable_sha256": "baf7d0ac29fb5830e1b75c911a2095e2871cc93141c56395329fccb69fd14f0d",
+      "same_executable_ast": true
+    },
+    "scripts/sensitivity.py": {
+      "reference_executable_sha256": "ca8ef51fd1ab87f761de62b4ffdd31f35d863f14f61ad0e8c3d21db54c5643b1",
+      "current_executable_sha256": "ca8ef51fd1ab87f761de62b4ffdd31f35d863f14f61ad0e8c3d21db54c5643b1",
+      "same_executable_ast": true
+    },
+    "scripts/validate_report.py": {
+      "reference_executable_sha256": "79dd29d55a731ca8b7a2eeea667cd40e0603a755257b8d666b68de23b7ef8e32",
+      "current_executable_sha256": "79dd29d55a731ca8b7a2eeea667cd40e0603a755257b8d666b68de23b7ef8e32",
+      "same_executable_ast": true
+    },
+    "tests/test_audit.py": {
+      "reference_executable_sha256": "8b528e060445ef5d7ec53671d65b773fb54eafa2ad6f1de66276ad81b3a8a430",
+      "current_executable_sha256": "8b528e060445ef5d7ec53671d65b773fb54eafa2ad6f1de66276ad81b3a8a430",
+      "same_executable_ast": true
+    },
+    "tests/test_core.py": {
+      "reference_executable_sha256": "8746d9429f6ec98e2d36120f4ada357fb8b7cfe4b04e7e5be469763010e2d38a",
+      "current_executable_sha256": "8746d9429f6ec98e2d36120f4ada357fb8b7cfe4b04e7e5be469763010e2d38a",
+      "same_executable_ast": true
+    },
+    "tests/test_reproduction.py": {
+      "reference_executable_sha256": "143532e5c0d6696667d5ca183892c683a5978d7a1024de68ebfc4a86aa0d91d3",
+      "current_executable_sha256": "143532e5c0d6696667d5ca183892c683a5978d7a1024de68ebfc4a86aa0d91d3",
+      "same_executable_ast": true
+    }
+  },
+  "packaging_only_changes": {
+    "tests/test_release.py": "Replace old release-log checks with direct source/artifact digest tests.",
+    "scripts/verify_manifest.py": "Ignore local build and tooling outputs when refreshing a release manifest.",
+    "tests/test_repository.py": "Add direct scientific-preservation and GitHub-package checks."
+  }
+}

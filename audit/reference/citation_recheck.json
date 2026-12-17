@@ -1,0 +1,35 @@
+{
+  "release_version": "1.2.0",
+  "date": "2026-12-16",
+  "paper_bibliography_changed": false,
+  "primary_sources": [
+    {
+      "key": "blackscholes",
+      "url": "https://www.journals.uchicago.edu/doi/abs/10.1086/260062",
+      "check": "publisher metadata and pricing benchmark context"
+    },
+    {
+      "key": "buehler",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/14697688.2019.1571683",
+      "check": "publisher metadata and abstract; author preprint also checked"
+    },
+    {
+      "key": "cao",
+      "url": "https://arxiv.org/abs/2103.16409",
+      "check": "authors, title, posting year, transaction-cost hedging and accounting/cash-flow formulation"
+    },
+    {
+      "key": "murray",
+      "url": "https://arxiv.org/abs/2207.07467",
+      "check": "authors, title, posting year, continuous actor-critic context"
+    },
+    {
+      "key": "heess",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2015/file/148510031349642de5ca0c544f31b2ef-Paper.pdf",
+      "check": "first page rendered and visually checked; published byline and pathwise-gradient discussion"
+    }
+  ],
+  "style_archive_download_succeeded": false,
+  "style_provenance_retained": true,
+  "all_five_reference_rechecks_supported": true
+}

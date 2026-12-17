@@ -1,0 +1,18 @@
+{
+  "data_status": "All experiments in this directory are synthetic; no empirical stock or option data are used.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_seeds": {
+    "gbm": 900001,
+    "high_vol": 900002,
+    "jump": 900003,
+    "ood_jump": 900004
+  },
+  "validation_seed": 700001,
+  "band": 0.0,
+  "excluded_runs": [],
+  "algorithm": "pathwise episodic policy gradient"
+}

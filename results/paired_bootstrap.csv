@@ -1,0 +1,5 @@
+regime,vr_pct,ci_low,ci_high,replicates,scope
+gbm,-5.948696113201657,-6.65098796678788,-5.173942746056155,500,market paths conditional on the fitted training seeds
+high_vol,0.15214030812760182,0.006983829455978768,0.3136229924800268,500,market paths conditional on the fitted training seeds
+jump,2.5288371544859634,2.2382163579102357,2.8322736119967096,500,market paths conditional on the fitted training seeds
+ood_jump,0.36111447714065603,0.062137897915266194,0.6549661676391377,500,market paths conditional on the fitted training seeds

@@ -1,0 +1,11 @@
+.................................................                        [100%]
+49 passed in 4.07s
+Exact numerical comparison: False
+Traceback (most recent call last):
+  File "/mnt/data/student_revision/option_hedging_project/scripts/reproduce.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/student_revision/option_hedging_project/scripts/reproduce.py", line 131, in main
+    raise AssertionError('Numerical differences detected. Inspect audit/numerical_reproduction.json and environment.json; '
+                         'cross-platform identity is not guaranteed. Reference files were not modified.')
+AssertionError: Numerical differences detected. Inspect audit/numerical_reproduction.json and environment.json; cross-platform identity is not guaranteed. Reference files were not modified.

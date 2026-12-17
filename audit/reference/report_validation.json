@@ -1,0 +1,115 @@
+{
+  "total_pages": 6,
+  "main_text_pages": 5,
+  "citation_keys": [
+    "blackscholes",
+    "buehler",
+    "cao",
+    "heess",
+    "murray"
+  ],
+  "fonts": {
+    "FKATZE+NimbusRomNo9L-Medi": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "TWPSLA+NimbusRomNo9L-Regu": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "QRDEKX+NimbusRomNo9L-ReguItal": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "AEIJNA+CMMI10": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "YJJSKA+CMMI7": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "RKSKIG+CMR10": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "KIFLSB+CMSY10": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "NSNEDT+CMR7": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "PXBGHL+CMSY7": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "WTRYPR+CMEX10": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "CRKIBH+CMMI5": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "RAZVEJ+MSBM10": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "THGOAZ+CMR5": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "RNMSOQ+NimbusRomNo9L-Regu-Slant_167": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "AFYDZR+CMMI9": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "GBCRXR+CMR6": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "ENAHVS+CMMI6": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "BNPVUD+CMSY9": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "MKPXYR+CMR9": {
+      "type": "Type1",
+      "embedded": true
+    },
+    "JXJEEB+NimbusMonL-Regu": {
+      "type": "Type1",
+      "embedded": true
+    }
+  },
+  "checks": {
+    "project_title_on_first_page": true,
+    "project_title_metadata": true,
+    "main_text_at_most_five_pages": true,
+    "letter_paper": true,
+    "author_and_uni_on_first_page": true,
+    "author_metadata": true,
+    "references_after_main_text": true,
+    "contributions_after_main_text": true,
+    "all_citations_defined_and_used": true,
+    "all_fonts_embedded": true,
+    "no_type3_fonts": true,
+    "no_undefined_references": true,
+    "no_overfull_boxes": true,
+    "icml_margin_checks_pass": true,
+    "standard_text_dimensions": true,
+    "no_placeholder_text": true,
+    "synthetic_scope_explicit": true,
+    "not_conference_publication": true
+  },
+  "all_checks_passed": true,
+  "style_provenance": "ICML 2025 layout declarations recovered from public source; see paper/STYLE_PROVENANCE.md."
+}

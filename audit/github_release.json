@@ -1,0 +1,29 @@
+{
+  "repository_folder": "deep-hedging",
+  "display_title": "Deep Hedging",
+  "author": "Dianhong Fu",
+  "uni": "df2919",
+  "basis": "Approved v1.3 scientific project",
+  "change_scope": "GitHub packaging, comment/docstring cleanup, formatting, README, CI workflow, and repository tests.",
+  "scientific_implementation_changed": false,
+  "approved_paper_changed": false,
+  "checkpoints_or_recorded_results_changed": false,
+  "preserved_artifacts": 52,
+  "retained_python_files_with_equivalent_executable_syntax": 19,
+  "tests_passed": 60,
+  "saved_checkpoint_evaluation": {
+    "checkpoint_count": 12,
+    "pnl_arrays": 68,
+    "exact": true,
+    "maximum_absolute_pnl_difference": 0.0,
+    "compared_result_files": 19,
+    "regenerated_figure_pngs_exact": 4,
+    "notebook_code_cells_executed": 5,
+    "notebook_errors": 0
+  },
+  "full_training_run_in_this_packaging_revision": false,
+  "installation_check": "Editable installation in a separate virtual environment reusing preinstalled host dependencies; console entry point tested.",
+  "fresh_network_dependency_installation_verified": false,
+  "hosted_github_actions_executed": false,
+  "historical_full_training_evidence": "audit/reference/numerical_reproduction.json"
+}

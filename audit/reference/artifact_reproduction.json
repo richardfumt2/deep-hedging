@@ -1,0 +1,24 @@
+{
+  "figure_pngs": {
+    "cost_sensitivity.png": true,
+    "pnl_distribution.png": true,
+    "training.png": false,
+    "variance_reduction.png": true
+  },
+  "generated_latex": {
+    "numbers.tex": false,
+    "primary_table.tex": true,
+    "ablation_table.tex": true
+  },
+  "pdf_text_exact": false,
+  "all_checked_artifacts_exact": false,
+  "figure_sizes_match": {
+    "cost_sensitivity.png": true,
+    "pnl_distribution.png": true,
+    "training.png": true,
+    "variance_reduction.png": true
+  },
+  "comparison_mode": "numerical",
+  "all_required_checks_passed": true,
+  "scope": "Exact plot/table/PDF-text comparisons are recorded in both modes. Numerical mode allows rendering and last-decimal differences after numeric checks, report validation, and notebook execution pass."
+}

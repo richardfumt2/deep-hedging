@@ -1,0 +1,14 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Obtaining file:///mnt/data/deep-hedging
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: option-variance-hedger
+  Building editable for option-variance-hedger (pyproject.toml): started
+  Building editable for option-variance-hedger (pyproject.toml): finished with status 'done'
+  Created wheel for option-variance-hedger: filename=option_variance_hedger-1.3.0-0.editable-py3-none-any.whl size=6429 sha256=b4a68c443a2af6b5c1b6b0b08d9cbf30381d8c873ec5e48f11c6711c7f59f5e1
+  Stored in directory: /tmp/pip-ephem-wheel-cache-vjss93w1/wheels/5c/c2/80/28d2cb2c9802aac844fc6f141f826139fe930a6602b0d9698e
+Successfully built option-variance-hedger
+Installing collected packages: option-variance-hedger
+Successfully installed option-variance-hedger-1.3.0

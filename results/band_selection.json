@@ -1,0 +1,26 @@
+[
+  {
+    "band": 0.0,
+    "validation_variance": 34537.54296875
+  },
+  {
+    "band": 0.025,
+    "validation_variance": 34748.18359375
+  },
+  {
+    "band": 0.05,
+    "validation_variance": 35682.8828125
+  },
+  {
+    "band": 0.1,
+    "validation_variance": 40144.83984375
+  },
+  {
+    "band": 0.15,
+    "validation_variance": 48621.94140625
+  },
+  {
+    "band": 0.2,
+    "validation_variance": 59152.6171875
+  }
+]
