@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage[accepted]{icml2025}
+% Named course report, not a conference publication; no layout parameters changed.
+\makeatletter
+\gdef\icmlcorrespondingauthor@text{Dianhong Fu (UNI: df2919)}
+\renewcommand{\Notice@String}{ELEN E6885 Reinforcement Learning final project. Columbia University, December 2026. Synthetic-data research; not a conference publication.}
+\makeatother
+\hypersetup{pdfauthor={Dianhong Fu (df2919)},pdfsubject={ELEN E6885 final project; synthetic-data study}}
+\icmltitlerunning{Risk-Aware Reinforcement Learning for Put Hedging}
+\AtBeginDocument{\typeout{AUDIT-ICML-LAYOUT: textwidth=\the\textwidth; textheight=\the\textheight; columnsep=\the\columnsep}}
+\begin{document}
+\twocolumn[
+\icmltitle{Risk-Aware Reinforcement Learning for Dynamic Put Option Hedging\texorpdfstring{\\}{ }under Stochastic Market Regimes}
+\begin{icmlauthorlist}
+\icmlauthor{Dianhong Fu (df2919)}{columbia}
+\end{icmlauthorlist}
+\icmlaffiliation{columbia}{Columbia University, New York, USA}
+\vskip 0.3in
+]
+\fancyhead[C]{\small\bfseries Risk-Aware Reinforcement Learning for Put Hedging}
+\printAffiliationsAndNotice{}
+\input{numbers}
+\input{body}
+\label{maintextend}
+\clearpage
+\input{references}
+\end{document}

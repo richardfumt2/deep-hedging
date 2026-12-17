@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using its code or experiment results."
+title: "Deep Hedging: Risk-Aware Reinforcement Learning for Dynamic Put Option Hedging under Stochastic Market Regimes"
+type: software
+authors:
+  - family-names: Fu
+    given-names: Dianhong
+    affiliation: Columbia University
+version: 1.3.0
+date-released: 2026-12-16
+abstract: >-
+  A synthetic-market study of neural stock hedging for a long European-style put,
+  minimizing terminal portfolio P&L variance with transaction costs and comparing
+  calm, high-volatility, and jump-stress environments.
+keywords:
+  - reinforcement learning
+  - deep hedging
+  - option hedging
+  - synthetic data

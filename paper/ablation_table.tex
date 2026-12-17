@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small
+\caption{Jump-scenario comparisons. Variance is in thousands of dollars squared; mean P\&L and 95\% expected-shortfall loss are dollars. Learned metrics average three seeds.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule
+Method & Variance & Mean & ES loss\\\midrule
+No hedge & 894.37 & 167.84 & 505.41\\
+Static delta & 270.48 & 142.15 & 487.58\\
+Daily delta & 57.23 & 137.00 & 190.25\\
+Initial-vol. delta & 63.77 & 137.57 & 184.40\\
+Selected band & 57.23 & 137.00 & 190.25\\
+Residual, mixed & 55.79 & 136.20 & 193.55\\
+Direct, mixed & 58.92 & 138.33 & 259.07\\
+Frozen-vol. actor & 60.31 & 136.94 & 192.57\\
+Residual, GBM & 57.23 & 137.00 & 190.25\\
+\bottomrule\end{tabular}
+\end{table}

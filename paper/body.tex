@@ -1,0 +1,200 @@
+\begin{abstract}
+In this project, I study whether a neural-network policy can improve the stock hedge of a long put option when trading is discrete and transaction costs are included. I simulate a generic stock under calm geometric Brownian motion, high-volatility diffusion, and jump-stress conditions. The policy adjusts the stock position each day and is trained to minimize the variance of terminal portfolio profit and loss. I compare it with Black--Scholes delta hedging, a static hedge, and a transaction-cost-aware no-trade band. Across three training seeds and 10,000 test paths per scenario, the main policy reduces variance by \JumpReduction{} in the jump scenario but increases it by \CalmIncrease{} in calm conditions. Tests with different policy structures and volatility inputs help explain this trade-off. All reported numerical results are synthetic. The results suggest that learning can make useful adjustments to delta hedging, but the benefit depends on the market conditions and does not necessarily extend to downside risk.
+\end{abstract}
+
+\section{Introduction}
+Hedging a put option requires a sequence of decisions rather than a single trade. As the stock price changes and the option approaches expiration, the stock position needed to offset its exposure also changes. Black--Scholes delta hedging gives a natural starting point, but continuous rebalancing is not possible in a daily trading experiment. Trading more often also incurs costs, while a sudden price jump can leave a large error before the next adjustment.
+
+The question I investigate is: \emph{Can a neural-network policy reduce the terminal P\&L variance of a long put and its stock hedge, after transaction costs, compared with daily delta hedging?} The aim is to reduce variation in the final outcome, not to predict the stock price or maximize trading profit. This distinction matters because a strategy can have lower variance without having a better average outcome.
+
+To study this question, I use a generic underlying stock in a controlled simulation. The environment covers calm geometric Brownian motion, high-volatility diffusion, and jump processes. A neural agent adjusts the stock hedge against one long put. I compare its results with classical delta hedging, static hedging, and a cost-aware no-trade band, then examine how their performance changes across the three market conditions. A more severe jump scenario provides an additional test outside the training distribution.
+
+Synthetic data allow all policies to be compared on the same price paths. The parameters are modeling choices, not estimates for a company. The Python/PyTorch implementation runs locally without external data; its agent is the neural policy that chooses each stock position.
+
+\section{Related Work and Contribution}
+\citet{buehler} introduce deep hedging, where neural networks choose trades to optimize portfolio risk while accounting for market frictions. \citet{cao} study reinforcement-learning approaches to derivative hedging with transaction costs, including cash-flow and accounting formulations. \citet{murray} extend continuous reinforcement-learning hedging to general portfolios and multiple risk aversions. These papers motivate learning a hedging policy from portfolio outcomes rather than fitting a sequence of target trades.
+
+My project focuses on a smaller setting that can be studied with a limited training budget: one long put, one stock hedge, and a terminal-variance objective. The main comparison tests whether learning a bounded adjustment to delta works better than learning the stock position directly. I also examine the role of current volatility information and jump examples in training. The contribution is this put-specific implementation and controlled comparison, rather than a new reinforcement-learning algorithm. The simulator includes financing, contract scaling, and all stock trading costs so that the policies can be compared using the same accounting rules.
+
+\section{Approach}
+\subsection{Portfolio and hedge position}
+Let $S_t$ denote the stock price, $K$ the strike, $P_t$ the put value per share, and $M=100$ the assumed option multiplier. The experiments hold one long put. For the accounting equations, I use $q=+1$ for this option position. The code also supports $q=-1$, but that case is not used in the reported results. The agent chooses $a_t\in[0,1]$, giving a stock position $h_t=q a_t$ per option-share, or $Mh_t$ actual shares. Thus the long-put agent can hold between zero and 100 shares.
+
+The Black--Scholes put delta is \citep{blackscholes}
+\begin{equation}
+ \Delta_t^{P}=\Phi(d_{1,t})-1,\quad
+ d_{1,t}=\frac{\log(S_t/K)+(r+\sigma_t^2/2)\tau_t}{\sigma_t\sqrt{\tau_t}}.
+\end{equation}
+The corresponding stock hedge is $h_t^{\Delta}=-q\Delta_t^P$. Since a long put has negative delta, its offsetting stock position is positive. The put is held fixed while the stock hedge changes.
+
+\subsection{Portfolio accounting and transaction costs}
+Let $b_t^-$ be cash before rebalancing. I set $h_{-1}=0$ and $b_0^-=-qP_0$, so the initial option purchase is financed through the cash account. The portfolio starts with zero net value before trading costs. For stock cost rate $\kappa$, the cash account follows
+\begin{align}
+ c_t &= \kappa S_t|h_t-h_{t-1}|,\\
+ b_t^+ &= b_t^--S_t(h_t-h_{t-1})-c_t,\\
+ b_{t+1}^- &= e^{r\Delta t}b_t^+.
+\end{align}
+The absolute change in shares charges a nonnegative cost for both purchases and sales. At expiration, the stock position is liquidated and the European-style put pays $P_T=(K-S_T)^+$. The discounted terminal P\&L is
+\begin{equation}
+ X^{\pi}=M e^{-rT}\left[b_T^-+h_{T-1}S_T
+ -\kappa S_T|h_{T-1}|+qP_T\right].
+\end{equation}
+Costs cover opening, rebalancing, and liquidation. The multiplier is applied once to the per-share cash flows. At $r=0$, P\&L equals the option value change plus stock gains minus stock costs. The put is held to expiration without intermediate option quotes. Option bid--ask costs are omitted.
+
+\subsection{Observations and neural policy}
+The policy uses log-moneyness, time remaining, current volatility, previous stock inventory, cash, the last observed return, and the trading-cost rate. These inputs are scaled as
+\begin{equation}
+ o_t=\left[\frac{\log(S_t/K)}{.25},\frac{\tau_t}{T},
+ \frac{\sigma_t}{.5},\frac{h_{t-1}}q,
+ \frac{b_t^-}{S_0},\frac{\ell_t}{.05},\frac{\kappa}{.001}\right],
+\end{equation}
+where $\ell_t=\log(S_t/S_{t-1})$ and $\ell_0=0$. Only information available at time $t$ is used. The agent sees the simulated volatility but not the regime label or the next return. The full simulator is Markov if the regime label is included; without it, the mixed-regime task is partially observed. The feedforward network does not explicitly estimate that hidden regime.
+
+The network $f_\theta$ has two hidden layers of 32 units with tanh activations, giving a 7--32--32--1 architecture. The main policy learns a residual adjustment to the analytic hedge:
+\begin{equation}
+ a_t=\operatorname{clip}_{[0,1]}
+ \left(-\Delta_t^P+0.35\tanh f_\theta(o_t)\right).
+\end{equation}
+I initialize the last layer to zero, so this policy starts at daily delta hedging. It is then trained from portfolio outcomes, without supervised delta targets. The residual form gives a useful starting point, but also limits the policy's departures from delta. For comparison, a direct actor uses the same hidden layers and outputs $\operatorname{sigmoid}(f_\theta(o_t))$ instead.
+
+\subsection{Training objective and policy update}
+The objective is to minimize terminal P\&L variance:
+\begin{equation}
+ \min_\theta\ J(\theta)=\operatorname{Var}(X^{\pi_\theta}).
+\end{equation}
+For a batch of $N$ independent paths, let $x_i=X_i/(MS_0)$. The training loss is the unbiased sample variance
+\begin{equation}
+ \widehat J=\frac{1}{N-1}\sum_{i=1}^N(x_i-\bar x)^2.
+\end{equation}
+The fixed normalization improves the numerical scale without changing the minimizer. The gradient is
+\begin{equation}
+ \nabla_\theta\widehat J=\frac{2}{N-1}
+ \sum_i(x_i-\bar x)\nabla_\theta x_i.
+\end{equation}
+The derivative of the mean cancels because the centered residuals sum to zero. In the implementation, gradients pass through every stock decision and the cash-account updates. Previous inventory and cash are not detached from the computation graph. Trading costs and clipping use the automatic-differentiation derivative or subgradient at their kinks.
+
+This is pathwise episodic policy search: the agent makes sequential decisions and learns from their effect on the final outcome. The approach is related to differentiating trajectory outcomes through controlled dynamics \citep{heess}. Here, the stock paths are exogenous to the agent's trades and the accounting equations are known, so no learned transition model or critic is needed. It is not PPO, DQN, or supervised delta fitting.
+
+Variance is also different from a sum of daily rewards or squared errors around zero. An equivalent formulation is $\min_{\theta,\eta}\mathbb E[(X^{\pi_\theta}-\eta)^2]$, where the optimal center is $\eta=\mathbb E[X^{\pi_\theta}]$. The batch mean supplies this center during training. The policy is optimized for the complete holding period, rather than by a Bellman update with a fixed daily reward.
+
+\begin{algorithm}[t]
+\caption{Training the terminal-variance hedging policy}
+\begin{algorithmic}[1]
+\STATE Initialize the policy and fix validation paths.
+\STATE Evaluate the initial policy as a candidate checkpoint.
+\FOR{update $=1,\ldots,400$}
+\STATE Simulate 512 new training paths.
+\STATE Apply the policy sequentially and update the cash account.
+\STATE Calculate terminal sample variance $\widehat J$.
+\STATE Backpropagate; clip gradient norm at 1; update with Adam.
+\STATE Every 20 updates, measure validation variance.
+\STATE Save the policy if validation variance improves.
+\ENDFOR
+\STATE Test the selected policy on new held-out paths.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Design}
+\subsection{Simulating the stock and put}
+Every episode starts with $S_0=K=100$ and lasts $T=20/252$ years, with 20 daily trading steps. The main experiments use $r=0$, $M=100$, and stock cost rate $\kappa=0.001$, or 10 basis points. These values are assumed settings, not observations from a stock or options market.
+
+For each daily step, I draw $Z_t\sim N(0,1)$, a jump indicator $I_t\sim\operatorname{Bernoulli}(p)$, and a log-jump size $Y_t\sim N(\mu_J,\sigma_J^2)$. The draws are independent across paths and times. The stock evolves according to
+\begin{align}
+ \log(S_{t+1}/S_t)&=(r-\sigma_t^2/2)\Delta t
+ +\sigma_t\sqrt{\Delta t}Z_t+I_tY_t-A,\\
+ A&=\log\left(1-p+p e^{\mu_J+\sigma_J^2/2}\right).
+\end{align}
+The compensator $A$ keeps conditional expected stock growth at $e^{r\Delta t}$. With $p=0$ and constant volatility, this is the exact daily sampling of geometric Brownian motion. The high-volatility case uses the same construction with a larger diffusion volatility.
+
+In the jump scenarios, a realized event raises the volatility used for the next return. Otherwise, it moves back toward the regime's initial level:
+\begin{equation}
+\sigma_{t+1}=\begin{cases}
+\sigma_{\rm post},& I_t=1,\\
+\sigma_0+0.85(\sigma_t-\sigma_0),& I_t=0.
+\end{cases}
+\end{equation}
+The jump and its volatility change become visible only after the affected stock move. Table~\ref{tab:scenarios} gives all four scenarios. ``Calm'' means lower volatility relative to the other simulated cases, not an empirical claim about a particular market.
+
+\begin{table}[t]\centering\small
+\caption{Simulation parameters. Severe jumps are used only for testing.}
+\label{tab:scenarios}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}\toprule
+Regime & $\sigma_0$ & $p$ & $\mu_J$ & $\sigma_J$ & $\sigma_{post}$\\\midrule
+Calm GBM & .45 & 0 & 0 & 0 & .45\\
+High vol. & .80 & 0 & 0 & 0 & .80\\
+Jump & .45 & .04 & $-.04$ & .08 & .90\\
+Severe jump & .65 & .08 & $-.06$ & .13 & 1.20\\\bottomrule
+\end{tabular}
+\end{table}
+
+Training samples the first three regimes with equal probabilities. A regime is chosen once at the start of an episode and remains fixed for that episode. There is no separate regime-switching process within a path, although the volatility in a jump regime changes after events.
+
+The initial option value uses Black--Scholes with the initial diffusion volatility, including in jump scenarios. This is a modeling simplification, not a fair jump-model price. The terminal value is the European put payoff. All methods use the same initial premium within a scenario. Because cash is a policy input, changing this pricing convention could change the policy's actions as well as its mean P\&L.
+
+The training loss centers P\&L across the entire regime mixture. For regime $R$,
+\begin{equation}
+\operatorname{Var}(X)=\mathbb E_R[\operatorname{Var}(X\mid R)]
++\operatorname{Var}_R(\mathbb E[X\mid R]).
+\end{equation}
+Thus it includes differences in mean P\&L between regimes, rather than only their separate variances. The initial pricing convention can affect those differences. Optimizing the mixture does not require the policy to improve every individual regime.
+
+\subsection{Baselines and policy comparisons}
+The main benchmark is daily Black--Scholes delta hedging with current volatility. I also include no hedging, a static position set to the initial delta, and daily delta hedging that keeps volatility fixed at its initial value. Every policy uses the same transaction-cost and liquidation rules.
+
+The transaction-cost-aware baseline is a no-trade band around delta. It trades to the new delta only when the absolute change from the current position exceeds a threshold. The threshold is selected from $\{0,.025,.05,.10,.15,.20\}$ using validation variance. A positive threshold avoids small trades; zero reduces to daily delta hedging. Selection is based on net P\&L risk, not turnover alone.
+
+There are four neural-policy designs: the main residual policy trained on the regime mixture, the direct actor, a residual policy with frozen volatility information, and a residual policy trained only on calm GBM. In the frozen-volatility test, both the volatility input and the analytic delta use initial volatility. Freezing only the input would leave current volatility available through the delta baseline. These comparisons test policy structure, volatility information, and training-market coverage separately.
+
+\subsection{Training and evaluation settings}
+Each design is trained with seeds 0, 1, and 2, giving twelve runs. A run has 400 updates, 512 fresh paths per update, and Adam learning rate $10^{-3}$. Checkpoint selection uses the same 4,096 independent mixed-regime validation paths for every design, including the GBM-only policy. The initial policy at update zero is eligible. The shared selection rule can favor retaining the delta initialization for the GBM-only design.
+
+Testing uses 10,000 new shared paths in each scenario. The severe-jump scenario is absent from both training and validation. All twelve runs are included in the results. The main metric is terminal net-P\&L sample variance in dollars squared. I report variance reduction as $100(1-V_{\mathrm{agent}}/V_{\Delta})$, so a negative value means worse performance than daily delta.
+
+Additional metrics include mean P\&L, standard deviation, root-mean-square P\&L, the fifth percentile, costs, turnover, and 95\% expected-shortfall loss. Expected shortfall is the average of the worst 5\% of losses $-X$; it is measured after training but is not part of the training objective.
+
+For learned methods, each metric is calculated separately for each fitted policy and then averaged over the three seeds. A paired bootstrap resamples shared test-path indices 500 times and recalculates the average variance reduction. Its intervals measure market-path uncertainty conditional on the fitted policies. Training-seed standard deviations are reported separately; the repeated use of the same test paths is not treated as additional independent data.
+
+\section{Results}
+\subsection{Performance across market conditions}
+\input{primary_table}
+The main result is mixed. In the jump scenario, the residual policy reduces mean variance from $\JumpDeltaVariance$ to $\JumpAgentVariance$ dollars squared, a reduction of \JumpReduction{} (Table~\ref{tab:primary}). Its conditional bootstrap interval is \JumpCI{}. In standard-deviation terms, the change is from \$\JumpDeltaSD{} to about \$\JumpAgentSD{}, so the improvement is small even where the policy works best.
+
+In calm GBM, the same policy increases variance by \CalmIncrease{}. The bootstrap interval for variance reduction is \CalmCI{}, which stays below zero. High-volatility diffusion gives a reduction of \HighReduction{}, with interval \HighCI{}, while the held-out severe-jump case gives \SevereReduction{}, with interval \SevereCI{}. Figure~\ref{fig:vr} shows this contrast. These results suggest that the learned adjustment is useful for the tested jump setting, but the delta hedge remains difficult to improve in the diffusion-only cases.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/variance_reduction.png}
+\caption{Variance reduction relative to daily delta. Error bars are 95\% paired-bootstrap intervals over test paths, conditional on the three fitted policies.}
+\label{fig:vr}
+\end{figure}
+
+\subsection{What changes when parts of the policy are removed?}
+\input{ablation_table}
+The frozen-volatility policy performs worse than daily delta in the jump scenario, while the full residual policy improves it. This suggests that current volatility information helps the policy respond after a jump. The direct actor also performs worse at the same training budget. Starting from the analytic hedge appears useful here, although this comparison does not establish what a direct actor could achieve with more training.
+
+Validation selects a zero-width no-trade band, so the selected cost-aware baseline matches daily delta. It also selects update zero for all three GBM-only residual runs. In that case, the selected policy is still the initial analytic hedge. The main residual runs select updates 300, 360, and 320. All direct-actor runs select update 400 and are still improving near the end of training, as shown in Figure~\ref{fig:training}. This limits how much can be concluded from the direct actor's weaker test performance.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/training.png}
+\caption{Validation variance on the mixed-regime paths. Lines show three-seed means and shaded regions show seed standard deviations.}
+\label{fig:training}
+\end{figure}
+
+\subsection{Transaction costs and downside outcomes}
+Lower variance does not improve every metric. In jump stress, the residual policy incurs mean stock costs of \$\JumpAgentCost{}, compared with \$\JumpDeltaCost{} for daily delta. Mean P\&L is \$\JumpAgentMean{} versus \$\JumpDeltaMean{}, and expected-shortfall loss is \$\JumpAgentES{} versus \$\JumpDeltaES{}. The slightly worse expected shortfall is especially important: reducing dispersion around the mean is not the same as reducing the largest losses.
+
+The positive mean P\&Ls also need to be read in light of the Black--Scholes entry price used in a jump market. They are not evidence of a profitable real-market strategy. A separate mean--variance or tail-risk objective could address a different hedging preference, but would require a new experiment.
+
+I also test changes in execution costs without retraining the policy learned at 10 basis points. The full sensitivity results and plot are included with the code. Performance can worsen away from the training cost. Although the cost rate is an input, training at only one value does not teach the policy how to handle every other cost level.
+
+\section{Limitations and Conclusion}
+The simulation is not calibrated to any traded asset. It uses one initially at-the-money European-style put with a fixed maturity, observed diffusion volatility, fractional shares, and no market impact, latency, borrowing constraints, or funding spread. Its Bernoulli jump process permits at most one event per daily interval. These assumptions make the comparison manageable, but leave out several difficulties of practical hedging.
+
+There are also limits to the training and objective. Three seeds and 400 updates provide a small comparison, not a guarantee of the best policy in the network class. The direct actor has not clearly converged. The residual action bound restricts the strategies that can be learned, and the hidden regime makes the feedforward task partially observed. The frozen-volatility policy can still infer some information from returns and cash; that test removes direct access to current volatility rather than every trace of past events.
+
+Finally, the mixture-variance objective includes between-regime mean differences and is affected by the chosen option-entry convention. Variance alone can favor a lower-mean outcome and does not directly control tail losses. These limitations are consistent with the observed trade-off: the main policy lowers variance by \JumpReduction{} in jump stress, but worsens calm-market variance and slightly worsens jump-case expected shortfall.
+
+Overall, this project shows that a neural hedge can learn a small adjustment to a strong delta baseline under the specified jump conditions. It does not show that learning is always better. A useful next step would be to train across several transaction-cost levels or compare variance with a tail-risk objective while keeping the same test paths and accounting. For the present experiments, daily delta remains a strong benchmark, and the most useful result is identifying where the learned policy helps and where it does not.
+
+\subsection{Reproducing the experiments}
+The package includes simulation parameters, seeds, checkpoints, learning curves, and per-path P\&Ls. One command retrains all twelve policies, compares outputs with the saved results, and rebuilds the report. The reference run uses CPU PyTorch, deterministic algorithms, two threads, and recorded package versions. The checks use explicit numerical tolerances and also record exact equality; other hardware or library versions can differ.
